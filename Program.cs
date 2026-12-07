@@ -1,7 +1,12 @@
+using Uppfinnaren.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Här väljs vilken datakälla som används för alstren
+builder.Services.AddSingleton<ICreationRepository, HardcodedCreationRepository>();
 
 var app = builder.Build();
 
