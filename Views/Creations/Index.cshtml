@@ -1,0 +1,16 @@
+@model List<Creation>
+@{
+    ViewData["Title"] = "Galleri";
+}
+
+<h1>Galleri</h1>
+<p>Här är några av mina skapelser genom åren.</p>
+
+@foreach (var creation in Model)
+{
+    <hr />
+    <h2>@creation.Icon @creation.Name</h2>
+    <p>@creation.Description</p>
+    <p>Pris: @creation.Price kr</p>
+    <a asp-action="Details" asp-route-id="@creation.Id">Läs mer</a>
+}

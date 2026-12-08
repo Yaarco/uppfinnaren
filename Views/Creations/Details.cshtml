@@ -1,0 +1,11 @@
+@model Creation
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Icon @Model.Name</h1>
+<p>@Model.Description</p>
+<p>Material: @Model.Material</p>
+<p>År: @Model.Year</p>
+<p>Pris: @Model.Price kr</p>
+<a asp-action="Index">Tillbaka till galleriet</a>
