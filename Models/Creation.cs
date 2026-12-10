@@ -10,6 +10,6 @@ public class Creation
     public int Year { get; set; }
     public decimal Price { get; set; }
 
-    // Enkel symbol som visas istället för bild tills vidare
-    public string Icon { get; set; } = "";
+    // Sökvägar till bilder i wwwroot/images. Första bilden visas i galleriet.
+    public List<string> Images { get; set; } = new();
 }

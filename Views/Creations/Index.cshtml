@@ -9,7 +9,11 @@
 @foreach (var creation in Model)
 {
     <hr />
-    <h2>@creation.Icon @creation.Name</h2>
+    <h2>@creation.Name</h2>
+    @if (creation.Images.Count > 0)
+    {
+        <img src="@creation.Images[0]" alt="@creation.Name" />
+    }
     <p>@creation.Description</p>
     <p>Pris: @creation.Price kr</p>
     <a asp-action="Details" asp-route-id="@creation.Id">Läs mer</a>

@@ -3,7 +3,11 @@
     ViewData["Title"] = Model.Name;
 }
 
-<h1>@Model.Icon @Model.Name</h1>
+<h1>@Model.Name</h1>
+@foreach (var image in Model.Images)
+{
+    <img src="@image" alt="@Model.Name" />
+}
 <p>@Model.Description</p>
 <p>Material: @Model.Material</p>
 <p>År: @Model.Year</p>

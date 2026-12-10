@@ -8,3 +8,9 @@ body {
 nav a {
   margin-right: 1rem;
 }
+
+/* Så att bilderna inte blir för stora */
+img {
+  max-width: 300px;
+  margin-right: 0.5rem;
+}
