@@ -1,9 +1,14 @@
+using Microsoft.EntityFrameworkCore;
 using Uppfinnaren.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Tillfällig databas i minnet, töms när programmet stängs
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseInMemoryDatabase("Uppfinnaren"));
 
 // Här väljs vilken datakälla som används för alstren
 builder.Services.AddSingleton<ICreationRepository, HardcodedCreationRepository>();
