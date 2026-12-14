@@ -12,4 +12,8 @@ public class Creation
 
     // Sökvägar till bilder i wwwroot/images. Första bilden visas i galleriet.
     public List<string> Images { get; set; } = new();
+
+    // Vilken kategori alstret tillhör
+    public int CategoryId { get; set; }
+    public Category? Category { get; set; }
 }
