@@ -15,6 +15,13 @@ builder.Services.AddSingleton<ICreationRepository, HardcodedCreationRepository>(
 
 var app = builder.Build();
 
+// Fyll databasen med startdata
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    SeedData.Initialize(context);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
