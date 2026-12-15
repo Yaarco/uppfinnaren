@@ -10,8 +10,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("Uppfinnaren"));
 
-// Här väljs vilken datakälla som används för alstren
-builder.Services.AddSingleton<ICreationRepository, HardcodedCreationRepository>();
+// Alstren hämtas nu från databasen
+builder.Services.AddScoped<ICreationRepository, EfCreationRepository>();
 
 var app = builder.Build();
 
