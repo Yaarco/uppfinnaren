@@ -27,4 +27,14 @@ public class EfCreationRepository : ICreationRepository
             .Include(c => c.Category)
             .FirstOrDefault(c => c.Id == id);
     }
+
+    // Filtrerar fram alla alster i en viss kategori
+    public List<Creation> GetByCategory(int categoryId)
+    {
+        return _context.Creations
+            .Include(c => c.Category)
+            .Where(c => c.CategoryId == categoryId)
+            .OrderBy(c => c.Name)
+            .ToList();
+    }
 }

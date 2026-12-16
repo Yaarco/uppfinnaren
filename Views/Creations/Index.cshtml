@@ -1,20 +1,31 @@
-@model List<Creation>
+@model GalleryViewModel
 @{
-    ViewData["Title"] = "Galleri";
+    ViewData["Title"] = Model.Title;
 }
 
-<h1>Galleri</h1>
-<p>Här är några av mina skapelser genom åren.</p>
+<h1>@Model.Title</h1>
+<p>@Model.Description</p>
 
-@foreach (var creation in Model)
+<nav aria-label="Kategorier">
+    <ul>
+        <li><a asp-action="Index">Alla</a></li>
+        @foreach (var category in Model.Categories)
+        {
+            <li><a asp-action="Category" asp-route-id="@category.Id">@category.Name</a></li>
+        }
+    </ul>
+</nav>
+
+@foreach (var creation in Model.Creations)
 {
-    <hr />
-    <h2>@creation.Name</h2>
-    @if (creation.Images.Count > 0)
-    {
-        <img src="@creation.Images[0]" alt="@creation.Name" />
-    }
-    <p>@creation.Description</p>
-    <p>Pris: @creation.Price kr</p>
-    <a asp-action="Details" asp-route-id="@creation.Id">Läs mer</a>
+    <article>
+        <h2>@creation.Name</h2>
+        @if (creation.Images.Count > 0)
+        {
+            <img src="@creation.Images[0]" alt="@creation.Name" />
+        }
+        <p>@creation.Description</p>
+        <p>Pris: @creation.Price kr</p>
+        <a asp-action="Details" asp-route-id="@creation.Id">Läs mer</a>
+    </article>
 }

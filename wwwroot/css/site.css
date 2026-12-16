@@ -14,3 +14,18 @@ img {
   max-width: 300px;
   margin-right: 0.5rem;
 }
+
+/* Kategorilänkarna på en rad */
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav li {
+  display: inline;
+}
+
+article {
+  border-top: 1px solid #ccc;
+  padding: 1rem 0;
+}

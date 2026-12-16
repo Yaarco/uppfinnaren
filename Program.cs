@@ -10,8 +10,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("Uppfinnaren"));
 
-// Alstren hämtas nu från databasen
+// Alster och kategorier hämtas från databasen
 builder.Services.AddScoped<ICreationRepository, EfCreationRepository>();
+builder.Services.AddScoped<ICategoryRepository, EfCategoryRepository>();
 
 var app = builder.Build();
 
