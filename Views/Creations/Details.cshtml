@@ -3,13 +3,22 @@
     ViewData["Title"] = Model.Name;
 }
 
-<h1>@Model.Name</h1>
-@foreach (var image in Model.Images)
-{
-    <img src="@image" alt="@Model.Name" />
-}
-<p>@Model.Description</p>
-<p>Material: @Model.Material</p>
-<p>År: @Model.Year</p>
-<p>Pris: @Model.Price kr</p>
-<a asp-action="Index">Tillbaka till galleriet</a>
+<article>
+    <h1>@Model.Name</h1>
+    @foreach (var image in Model.Images)
+    {
+        <img src="@image" alt="@Model.Name" />
+    }
+    <p>@Model.Description</p>
+    <dl>
+        <dt>Kategori</dt>
+        <dd><a asp-action="Category" asp-route-id="@Model.CategoryId">@Model.Category?.Name</a></dd>
+        <dt>Material</dt>
+        <dd>@Model.Material</dd>
+        <dt>År</dt>
+        <dd>@Model.Year</dd>
+        <dt>Pris</dt>
+        <dd>@Model.Price kr</dd>
+    </dl>
+    <a asp-action="Index">Tillbaka till galleriet</a>
+</article>
