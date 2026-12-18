@@ -12,7 +12,7 @@ public class EfCategoryRepository : ICategoryRepository
         _context = context;
     }
 
-    public List<Category> GetAll()
+    public IEnumerable<Category> GetAll()
     {
         return _context.Categories
             .OrderBy(c => c.Name)

@@ -5,6 +5,6 @@ public class GalleryViewModel
 {
     public string Title { get; set; } = "";
     public string Description { get; set; } = "";
-    public List<Category> Categories { get; set; } = new();
-    public List<Creation> Creations { get; set; } = new();
+    public IEnumerable<Category> Categories { get; set; } = new List<Category>();
+    public IEnumerable<Creation> Creations { get; set; } = new List<Creation>();
 }

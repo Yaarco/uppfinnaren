@@ -16,7 +16,7 @@
     </ul>
 </nav>
 
-@if (Model.Creations.Count == 0)
+@if (!Model.Creations.Any())
 {
     <p>Det finns inga alster här ännu.</p>
 }

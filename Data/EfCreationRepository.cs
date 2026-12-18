@@ -13,7 +13,7 @@ public class EfCreationRepository : ICreationRepository
         _context = context;
     }
 
-    public List<Creation> GetAll()
+    public IEnumerable<Creation> GetAll()
     {
         return _context.Creations
             .Include(c => c.Category)
@@ -29,7 +29,7 @@ public class EfCreationRepository : ICreationRepository
     }
 
     // Filtrerar fram alla alster i en viss kategori
-    public List<Creation> GetByCategory(int categoryId)
+    public IEnumerable<Creation> GetByCategory(int categoryId)
     {
         return _context.Creations
             .Include(c => c.Category)
